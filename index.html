@@ -1,0 +1,281 @@
+    Wedding in: <span id="timer">Loading...</span>
+  </div><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding Invitation</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY BACKGROUND */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(#f5e6d3, #ead7c3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CARD */
+.container {
+  width: 100%;
+  max-width: 400px;
+  background: #f5e6d3;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* FLORAL CORNERS */
+.container::before,
+.container::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: url('https://i.ibb.co/6bQ6JbM/flower.png') no-repeat center/contain;
+  opacity: 0.2;
+}
+
+.container::before {
+  top: 0;
+  left: 0;
+}
+
+.container::after {
+  bottom: 0;
+  right: 0;
+}
+
+/* HEADER */
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #5c4033;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d2b48c;
+}
+
+.star {
+  margin: 0 10px;
+  color: #d2b48c;
+}
+
+/* NAMES */
+.names {
+  font-family: 'Playfair Display', serif;
+  color: #6b1f2b;
+}
+
+.names h2 {
+  margin: 10px 0;
+  font-size: 24px;
+}
+
+/* COUNTDOWN */
+.countdown {
+  background: #f3e1cc;
+  border: 1px solid #d2b48c;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+.countdown span {
+  color: #6b1f2b;
+  font-weight: bold;
+}
+
+/* VENUE */
+.venue-title {
+  color: #6b1f2b;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.venue-text {
+  font-size: 14px;
+  color: #5c4033;
+  margin-bottom: 10px;
+}
+
+/* BUTTON BASE */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  color: white;
+  margin: 8px 0;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* HOVER EFFECT */
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* BUTTON COLORS */
+.orange {
+  background: linear-gradient(to right, #f59e0b, #f97316);
+}
+
+.purple {
+  background: linear-gradient(to right, #6d28d9, #9333ea);
+}
+
+.green {
+  background: linear-gradient(to right, #16a34a, #059669);
+}
+
+/* VIEW CARD */
+.view-btn {
+  background: #f3e1cc;
+  color: #5c4033;
+  border: 1px solid #d2b48c;
+  margin-top: 10px;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal img {
+  width: 90%;
+  border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="title">Wedding Invitation</div>
+
+  <div class="divider">
+    <div class="star">★</div>
+  </div>
+
+  <div class="names">
+    <h2>FAYAZ</h2>
+    ❤️
+    <h2>NOOR - E - CHASHMI</h2>
+  </div>
+
+  <div class="countdown">
+
+
+  <div class="venue-title">Wedding Venue</div>
+  <div class="venue-text">
+    G.R. Function Hall,<br>
+    Gate No. 1, 3rd Road,<br>
+    Anantapuramu.
+  </div>
+
+  <div class="venue-title">Reception Venue</div>
+  <div class="venue-text">
+    City Gate Function Hall,<br>
+    Near Srilekha Water Plant,<br>
+    Bypass Road, Anantapuramu.
+  </div>
+
+  <button class="btn orange" onclick="openMap('wedding')">📍 Wedding Location</button>
+  <button class="btn purple" onclick="openMap('reception')">📍 Reception Location</button>
+  <button class="btn green" onclick="callNow()">📞 Call Now</button>
+
+  <button class="btn view-btn" onclick="openCard()">View Card</button>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <img src="https://i.ibb.co/7xD2G946/file-000000001bc0720b8265cd175590d1f7.png">
+</div>
+
+<script>
+
+/* COUNTDOWN */
+const weddingDate = new Date("2027-03-01").getTime();
+
+setInterval(() => {
+  let now = new Date().getTime();
+  let diff = weddingDate - now;
+
+  let d = Math.floor(diff / (1000*60*60*24));
+  let h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  let m = Math.floor((diff % (1000*60*60)) / (1000*60));
+
+  document.getElementById("timer").innerHTML =
+    `${d}d ${h}h ${m}m`;
+}, 1000);
+
+/* MAP LINKS */
+function openMap(type) {
+  if(type === "wedding") {
+    window.open("https://maps.google.com?q=G.R. Function Hall Anantapuramu");
+  } else {
+    window.open("https://maps.google.com?q=City Gate Function Hall Anantapuramu");
+  }
+}
+
+/* CALL */
+function callNow() {
+  window.location.href = "tel:+919999999999";
+}
+
+/* MODAL */
+function openCard() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+document.getElementById("modal").onclick = function() {
+  this.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
