@@ -1,26 +1,10 @@
-    Wedding in: <span id="timer">Loading...</span>
-  </div><!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&family=Playfair+Display&display=swap" rel="stylesheet"><style>
 
-<title>Wedding Invitation</title>
-
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&family=Playfair+Display&display=swap" rel="stylesheet">
-
-<style>
-
-/* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* BODY BACKGROUND */
 body {
+  margin: 0;
   font-family: 'Poppins', sans-serif;
   background: linear-gradient(#f5e6d3, #ead7c3);
   display: flex;
@@ -29,20 +13,30 @@ body {
   min-height: 100vh;
 }
 
+/* ORNAMENT */
+.top-design, .bottom-design {
+  position: absolute;
+  width: 100%;
+  height: 80px;
+  background: url('https://i.ibb.co/0Z9m0kT/gold.png') no-repeat center;
+  background-size: contain;
+}
+
+.top-design { top: 0; }
+.bottom-design { bottom: 0; transform: rotate(180deg); }
+
 /* CARD */
 .container {
-  width: 100%;
-  max-width: 400px;
-  background: #f5e6d3;
+  width: 360px;
+  background: #f3e1cc;
   border-radius: 20px;
   padding: 20px;
   text-align: center;
   box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   position: relative;
-  overflow: hidden;
 }
 
-/* FLORAL CORNERS */
+/* FLORAL */
 .container::before,
 .container::after {
   content: "";
@@ -50,232 +44,121 @@ body {
   width: 120px;
   height: 120px;
   background: url('https://i.ibb.co/6bQ6JbM/flower.png') no-repeat center/contain;
-  opacity: 0.2;
+  opacity: 0.25;
 }
 
-.container::before {
-  top: 0;
-  left: 0;
-}
+.container::before { top: 0; left: 0; }
+.container::after { bottom: 0; right: 0; }
 
-.container::after {
-  bottom: 0;
-  right: 0;
-}
-
-/* HEADER */
+/* TITLE */
 .title {
-  font-family: 'Great Vibes', cursive;
-  font-size: 32px;
+  font-family: 'Great Vibes';
+  font-size: 30px;
   color: #5c4033;
 }
 
+/* DIVIDER */
 .divider {
   display: flex;
   align-items: center;
-  justify-content: center;
   margin: 10px 0;
 }
-
-.divider::before,
-.divider::after {
-  content: "";
+.divider span {
   flex: 1;
   height: 1px;
   background: #d2b48c;
 }
-
-.star {
+.divider b {
   margin: 0 10px;
   color: #d2b48c;
 }
 
 /* NAMES */
-.names {
-  font-family: 'Playfair Display', serif;
+.name {
+  font-family: 'Playfair Display';
+  font-size: 22px;
   color: #6b1f2b;
-}
-
-.names h2 {
-  margin: 10px 0;
-  font-size: 24px;
+  margin: 5px 0;
 }
 
 /* COUNTDOWN */
 .countdown {
   background: #f3e1cc;
   border: 1px solid #d2b48c;
-  padding: 12px;
+  padding: 10px;
   border-radius: 12px;
   margin: 15px 0;
 }
-
 .countdown span {
   color: #6b1f2b;
   font-weight: bold;
 }
 
-/* VENUE */
+/* VENUE BOX */
+.venue-box {
+  border: 2px solid #d2b48c;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
 .venue-title {
   color: #6b1f2b;
-  margin-top: 10px;
   font-weight: bold;
 }
 
 .venue-text {
   font-size: 14px;
   color: #5c4033;
-  margin-bottom: 10px;
 }
 
-/* BUTTON BASE */
+/* BUTTON */
 .btn {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   border-radius: 30px;
   border: none;
   color: white;
-  margin: 8px 0;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.3s;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  margin: 10px 0;
+  font-size: 15px;
 }
 
-/* HOVER EFFECT */
-.btn:hover {
-  transform: translateY(-3px) scale(1.03);
-}
+/* COLORS */
+.orange { background: linear-gradient(#f4a261, #e76f51); }
+.purple { background: linear-gradient(#9d4edd, #7b2cbf); }
+.green { background: linear-gradient(#52b788, #2d6a4f); }
 
-/* BUTTON COLORS */
-.orange {
-  background: linear-gradient(to right, #f59e0b, #f97316);
-}
-
-.purple {
-  background: linear-gradient(to right, #6d28d9, #9333ea);
-}
-
-.green {
-  background: linear-gradient(to right, #16a34a, #059669);
-}
-
-/* VIEW CARD */
+/* VIEW */
 .view-btn {
   background: #f3e1cc;
-  color: #5c4033;
   border: 1px solid #d2b48c;
-  margin-top: 10px;
+  color: #5c4033;
 }
 
-/* MODAL */
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.7);
-  display: none;
-  justify-content: center;
-  align-items: center;
-}
-
-.modal img {
-  width: 90%;
-  border-radius: 10px;
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-  <div class="title">Wedding Invitation</div>
-
-  <div class="divider">
-    <div class="star">★</div>
-  </div>
-
-  <div class="names">
-    <h2>FAYAZ</h2>
-    ❤️
-    <h2>NOOR - E - CHASHMI</h2>
-  </div>
-
-  <div class="countdown">
-
-
-  <div class="venue-title">Wedding Venue</div>
-  <div class="venue-text">
-    G.R. Function Hall,<br>
-    Gate No. 1, 3rd Road,<br>
-    Anantapuramu.
-  </div>
-
-  <div class="venue-title">Reception Venue</div>
-  <div class="venue-text">
-    City Gate Function Hall,<br>
-    Near Srilekha Water Plant,<br>
-    Bypass Road, Anantapuramu.
-  </div>
-
-  <button class="btn orange" onclick="openMap('wedding')">📍 Wedding Location</button>
-  <button class="btn purple" onclick="openMap('reception')">📍 Reception Location</button>
-  <button class="btn green" onclick="callNow()">📞 Call Now</button>
-
-  <button class="btn view-btn" onclick="openCard()">View Card</button>
-
+</style></head><body><div class="top-design"></div><div class="container">  <div class="title">Wedding Invitation</div>  <div class="divider">
+    <span></span><b>★</b><span></span>
+  </div>  <div class="name">FAYAZ</div>
+  ❤️
+  <div class="name">NOOR - E - CHASHMI</div>  <div class="countdown">
+    Wedding in: <span>352d 14h 27m</span>
+  </div>  <div class="venue-box">
+    <div class="venue-title">Wedding Venue</div>
+    <div class="venue-text">
+      G.R. Function Hall,<br>
+      Gate No. 1, 3rd Road,<br>
+      Anantapuramu.
+    </div><div class="venue-title">Reception Venue</div>
+<div class="venue-text">
+  City Gate Function Hall,<br>
+  Near Srilekha Water Plant,<br>
+  Bypass Road, Anantapuramu.
 </div>
 
-<!-- MODAL -->
-<div class="modal" id="modal">
-  <img src="https://i.ibb.co/JR6fHmzD/IMG-20260402-204207.png">
-</div>
+  </div><button class="btn orange">📍 Wedding Location</button>
+<button class="btn purple">📍 Reception Location</button>
+<button class="btn green">📞 Call Now</button>
 
-<script>
+<button class="btn view-btn">View Card</button>
 
-/* COUNTDOWN */
-const weddingDate = new Date("2027-03-01").getTime();
-
-setInterval(() => {
-  let now = new Date().getTime();
-  let diff = weddingDate - now;
-
-  let d = Math.floor(diff / (1000*60*60*24));
-  let h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-  let m = Math.floor((diff % (1000*60*60)) / (1000*60));
-
-  document.getElementById("timer").innerHTML =
-    `${d}d ${h}h ${m}m`;
-}, 1000);
-
-/* MAP LINKS */
-function openMap(type) {
-  if(type === "wedding") {
-    window.open("https://maps.google.com?q=G.R. Function Hall Anantapuramu");
-  } else {
-    window.open("https://maps.google.com?q=City Gate Function Hall Anantapuramu");
-  }
-}
-
-/* CALL */
-function callNow() {
-  window.location.href = "tel:+919999999999";
-}
-
-/* MODAL */
-function openCard() {
-  document.getElementById("modal").style.display = "flex";
-}
-
-document.getElementById("modal").onclick = function() {
-  this.style.display = "none";
-}
-
-</script>
-
-</body>
+</div><div class="bottom-design"></div></body>
 </html>
