@@ -6,54 +6,57 @@
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(#f5e6d3, #ead7c3);
+  background: url('bg.jpg') no-repeat center/cover;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  position: relative;
 }
 
-/* ORNAMENT */
-.top-design, .bottom-design {
+/* TOP & BOTTOM DESIGN */
+.top-design {
   position: absolute;
+  top: 0;
   width: 100%;
-  height: 80px;
-  background: url('https://i.ibb.co/0Z9m0kT/gold.png') no-repeat center;
-  background-size: contain;
+  height: 120px;
+  background: url('top.png') no-repeat center/contain;
 }
 
-.top-design { top: 0; }
-.bottom-design { bottom: 0; transform: rotate(180deg); }
+.bottom-design {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  background: url('bottom.png') no-repeat center/contain;
+}
 
 /* CARD */
 .container {
   width: 360px;
-  background: #f3e1cc;
+  background: rgba(243,225,204,0.95);
   border-radius: 20px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
   position: relative;
 }
 
-/* FLORAL */
-.container::before,
-.container::after {
-  content: "";
+/* FLORALS */
+.flower {
   position: absolute;
-  width: 120px;
-  height: 120px;
-  background: url('https://i.ibb.co/6bQ6JbM/flower.png') no-repeat center/contain;
-  opacity: 0.25;
+  width: 110px;
 }
 
-.container::before { top: 0; left: 0; }
-.container::after { bottom: 0; right: 0; }
+.tl { top: -20px; left: -20px; }
+.tr { top: -20px; right: -20px; }
+.bl { bottom: -20px; left: -20px; }
+.br { bottom: -20px; right: -20px; }
 
 /* TITLE */
 .title {
   font-family: 'Great Vibes';
-  font-size: 30px;
+  font-size: 32px;
   color: #5c4033;
 }
 
@@ -76,7 +79,7 @@ body {
 /* NAMES */
 .name {
   font-family: 'Playfair Display';
-  font-size: 22px;
+  font-size: 24px;
   color: #6b1f2b;
   margin: 5px 0;
 }
@@ -85,7 +88,7 @@ body {
 .countdown {
   background: #f3e1cc;
   border: 1px solid #d2b48c;
-  padding: 10px;
+  padding: 12px;
   border-radius: 12px;
   margin: 15px 0;
 }
@@ -94,12 +97,11 @@ body {
   font-weight: bold;
 }
 
-/* VENUE BOX */
+/* VENUE */
 .venue-box {
   border: 2px solid #d2b48c;
   border-radius: 15px;
   padding: 15px;
-  margin: 15px 0;
 }
 
 .venue-title {
@@ -112,7 +114,7 @@ body {
   color: #5c4033;
 }
 
-/* BUTTON */
+/* BUTTONS (MATTE COLORS) */
 .btn {
   width: 100%;
   padding: 14px;
@@ -123,19 +125,21 @@ body {
   font-size: 15px;
 }
 
-/* COLORS */
 .orange { background: linear-gradient(#f4a261, #e76f51); }
 .purple { background: linear-gradient(#9d4edd, #7b2cbf); }
-.green { background: linear-gradient(#52b788, #2d6a4f); }
+.green  { background: linear-gradient(#52b788, #2d6a4f); }
 
-/* VIEW */
+/* VIEW BUTTON */
 .view-btn {
   background: #f3e1cc;
   border: 1px solid #d2b48c;
   color: #5c4033;
 }
 
-</style></head><body><div class="top-design"></div><div class="container">  <div class="title">Wedding Invitation</div>  <div class="divider">
+</style></head><body><div class="top-design"></div><div class="container">  <!-- FLORALS -->  <img src="flower-tl.png" class="flower tl">
+  <img src="flower-tr.png" class="flower tr">
+  <img src="flower-bl.png" class="flower bl">
+  <img src="flower-br.png" class="flower br">  <div class="title">Wedding Invitation</div>  <div class="divider">
     <span></span><b>★</b><span></span>
   </div>  <div class="name">FAYAZ</div>
   ❤️
